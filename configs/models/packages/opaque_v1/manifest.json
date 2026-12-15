@@ -1,0 +1,14 @@
+{
+  "package_id": "opaque_v1",
+  "version": "1.0.0",
+  "description": "Single fixed opaque cloud package containing the public domain contract and DSL.",
+  "requests": [
+    {
+      "index": 0,
+      "file": "request_00.body",
+      "sha256": "2f0c2eba45436ad90f78284c2001bdd73a8f6c1ad622ca9386059ff31e04663f",
+      "content_type": "application/json"
+    }
+  ],
+  "test_response": "response_00.fixture.json"
+}

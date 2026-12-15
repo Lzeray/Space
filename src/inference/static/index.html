@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Space · защищённый слой к облачной нейросети</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Space · слой защиты персональных данных</h1>
+      <p class="sub">Локальный вопрос → неизменяемый opaque-запрос в облако → программа облака → исполнение внутри компании</p>
+    </div>
+    <div id="mode-badge" class="badge">режим: —</div>
+  </header>
+
+  <section class="controls">
+    <div class="ask-row">
+      <textarea id="question" rows="2" placeholder="Введите вопрос сотрудника обычными словами..."></textarea>
+      <div class="ask-buttons">
+        <button id="ask-btn" class="primary">Спросить</button>
+        <select id="demo-swap" title="Локальный тестовый хук роли модели (исходящий запрос не меняется)">
+          <option value="">Обычный режим</option>
+          <option value="template">Тест: подменить текст программы</option>
+          <option value="invalid">Тест: недопустимая программа</option>
+        </select>
+      </div>
+    </div>
+    <div id="presets" class="presets"></div>
+  </section>
+
+  <div id="banner" class="banner hidden"></div>
+
+  <main class="grid">
+    <section class="panel">
+      <h2>1. Локальный вопрос</h2>
+      <div id="p-question" class="mono"></div>
+      <div class="kv"><span>Статус</span><b id="p-status">—</b></div>
+      <div class="kv"><span>Задача / ветвь</span><span id="p-task">—</span></div>
+      <div class="kv"><span>Ветка облачной программы</span><span id="p-program-name">—</span></div>
+      <div class="kv"><span>Предупреждения</span><span id="p-warnings">—</span></div>
+    </section>
+
+    <section class="panel">
+      <h2>2. Исходящий запрос из журнала</h2>
+      <div id="p-request-meta" class="small"></div>
+      <div id="p-request-cmp" class="cmp"></div>
+      <pre id="p-request-body" class="code"></pre>
+    </section>
+
+    <section class="panel">
+      <h2>3. Программа и текст облака</h2>
+      <div class="small">Ответ модели сохранён локально; наружу ушли только утверждённые байты пакета.</div>
+      <pre id="p-cloud-program" class="code"></pre>
+      <div class="small">Проверка смысла:</div>
+      <div id="p-audit" class="small"></div>
+    </section>
+
+    <section class="panel">
+      <h2>4. Локальные источники</h2>
+      <div class="kv"><span>Отношения</span><span id="p-relations">—</span></div>
+      <div class="kv"><span>Поля</span><span id="p-fields" class="wrap">—</span></div>
+      <div class="small">Свидетельства (цитаты остаются локально):</div>
+      <div id="p-evidence" class="evidence"></div>
+    </section>
+
+    <section class="panel wide">
+      <h2>5. Окончательный ответ сотруднику</h2>
+      <div id="p-answer-text" class="answer"></div>
+      <pre id="p-answer-data" class="code"></pre>
+    </section>
+  </main>
+
+  <footer>
+    <span id="journal-path" class="small"></span>
+    <span class="small">Локальный интерфейс на loopback · без внешних загрузок · CSP включён</span>
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

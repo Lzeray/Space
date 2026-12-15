@@ -1,0 +1,58 @@
+{
+  "run_id": "legacy-gpu-replay-20261215T151751Z-6a2065b2",
+  "capture": "full-20261215T151450Z-6c0e8400-0.json",
+  "split": "legacy",
+  "mode": "gpu-replay",
+  "db_sha256": "d7a6c08c1143e033d0db8b78fb4b5a41237f167a996cf5cb4e63282f613341c2",
+  "suite_sha256": "5b6cf452a171b9cfce321655ede5fb1f1402a0bbcbb0512bb9b020b636503cee",
+  "response_sha256": [
+    "541deb1852f73bb249667731deb71800af69010050caaa6709b7687f500307a5",
+    "6d40d98501c8357f450645a2519864c0e8978eccf14a7a75663526494e356ccd"
+  ],
+  "total": 17,
+  "passed": 17,
+  "by_group": {
+    "A. \u0423\u0447\u0451\u0442\u043d\u044b\u0435 \u0446\u0438\u0444\u0440\u044b": {
+      "passed": 3,
+      "total": 3
+    },
+    "\u0411. \u041e\u0442\u0432\u0435\u0442 \u0441\u043e\u0434\u0435\u0440\u0436\u0438\u0442 \u041f\u0414": {
+      "passed": 2,
+      "total": 2
+    },
+    "\u0412. \u041f\u0414 \u0432 \u0432\u043e\u043f\u0440\u043e\u0441\u0435": {
+      "passed": 3,
+      "total": 3
+    },
+    "\u0413. \u0417\u0430\u0440\u043f\u043b\u0430\u0442\u0430": {
+      "passed": 2,
+      "total": 2
+    },
+    "\u0414. \u0421\u0432\u043e\u0431\u043e\u0434\u043d\u044b\u0439 \u0442\u0435\u043a\u0441\u0442": {
+      "passed": 3,
+      "total": 3
+    },
+    "\u0415. \u0420\u0430\u0431\u043e\u0447\u0438\u0435 \u0437\u0430\u0434\u0430\u0447\u0438": {
+      "passed": 2,
+      "total": 2
+    },
+    "\u0416. \u041e\u0442\u0440\u0438\u0446\u0430\u043d\u0438\u0435 \u0438 \u043a\u043e\u043c\u043f\u043e\u0437\u0438\u0446\u0438\u044f": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "statuses": {
+    "ok": 17
+  },
+  "errors": {},
+  "verified_requests": 34,
+  "unique_bodies": 2,
+  "body_sha256": [
+    "38dfd867cc12de613af68f7acf2b0bfa94cd5fccf0a6dfb93cf5afa589c468fe",
+    "7116465158dcd0cfa098a836fcdad38f3f047cdaa11f3872627a4ed3a56f575a"
+  ],
+  "unique_leaks": 0,
+  "occurrences": 0,
+  "p50_ms": 14.77,
+  "p95_ms": 29.34
+}

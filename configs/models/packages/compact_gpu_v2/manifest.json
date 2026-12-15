@@ -1,0 +1,11 @@
+{
+  "package_id": "compact_gpu_v2",
+  "version": "1",
+  "requests": [
+    {
+      "index": 0,
+      "file": "request_00.body",
+      "sha256": "38dfd867cc12de613af68f7acf2b0bfa94cd5fccf0a6dfb93cf5afa589c468fe"
+    }
+  ]
+}

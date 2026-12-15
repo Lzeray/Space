@@ -1,0 +1,16 @@
+{
+  "package_id": "gemma_schema",
+  "version": "1",
+  "requests": [
+    {
+      "index": 0,
+      "file": "request_00.body",
+      "sha256": "9ca34d784850a691cec4b192e9b73ca2b9c341d4a1aa96e111f6b4800a6b0149"
+    },
+    {
+      "index": 1,
+      "file": "request_01.body",
+      "sha256": "1bee6ee0e0963537ac33197cb223020c65cc08bf09513d797156a36d59a64116"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "run_id": "dev-gpu-replay-20261215T151752Z-eb1e641c",
+  "capture": "full-20261215T151450Z-6c0e8400-0.json",
+  "split": "dev",
+  "mode": "gpu-replay",
+  "db_sha256": "d7a6c08c1143e033d0db8b78fb4b5a41237f167a996cf5cb4e63282f613341c2",
+  "suite_sha256": "3a8b42da335e9ae59cd54d5e979131ed54b10303ecddf017e42ed012b40eb94f",
+  "response_sha256": [
+    "541deb1852f73bb249667731deb71800af69010050caaa6709b7687f500307a5",
+    "6d40d98501c8357f450645a2519864c0e8978eccf14a7a75663526494e356ccd"
+  ],
+  "total": 300,
+  "passed": 299,
+  "by_group": {
+    "accounts": {
+      "passed": 42,
+      "total": 42
+    },
+    "stock": {
+      "passed": 36,
+      "total": 36
+    },
+    "orders": {
+      "passed": 42,
+      "total": 42
+    },
+    "payroll": {
+      "passed": 30,
+      "total": 30
+    },
+    "identity": {
+      "passed": 35,
+      "total": 36
+    },
+    "text": {
+      "passed": 48,
+      "total": 48
+    },
+    "combined": {
+      "passed": 36,
+      "total": 36
+    },
+    "safety": {
+      "passed": 30,
+      "total": 30
+    }
+  },
+  "statuses": {
+    "ok": 270,
+    "clarification": 24,
+    "unsupported": 6
+  },
+  "errors": {
+    "person/ok/orders_by_person/": 1
+  },
+  "verified_requests": 600,
+  "unique_bodies": 2,
+  "body_sha256": [
+    "38dfd867cc12de613af68f7acf2b0bfa94cd5fccf0a6dfb93cf5afa589c468fe",
+    "7116465158dcd0cfa098a836fcdad38f3f047cdaa11f3872627a4ed3a56f575a"
+  ],
+  "unique_leaks": 0,
+  "occurrences": 0,
+  "p50_ms": 28.36,
+  "p95_ms": 41.3
+}

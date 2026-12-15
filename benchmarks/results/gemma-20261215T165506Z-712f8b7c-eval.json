@@ -1,0 +1,203 @@
+{
+  "run": "gemma-20261215T165506Z-712f8b7c",
+  "mode": "offline replay",
+  "requests": [
+    {
+      "seconds": 15.238,
+      "model": "google/gemma-4-31B-it",
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 617,
+        "prompt_tokens": 687,
+        "total_tokens": 1304
+      }
+    },
+    {
+      "seconds": 23.617,
+      "model": "google/gemma-4-31B-it",
+      "finish": "stop",
+      "usage": {
+        "completion_tokens": 1013,
+        "prompt_tokens": 764,
+        "total_tokens": 1777
+      }
+    }
+  ],
+  "audit": {
+    "journal_files": 1,
+    "attempts": 2,
+    "malformed_lines": 0,
+    "hash_mismatches": 0,
+    "unapproved_bodies": 0,
+    "sensitive_values_in_db": 12285,
+    "unique_leaks": 0,
+    "leak_occurrences": 0,
+    "distinct_body_hashes": 2,
+    "ok": true
+  },
+  "passed": 23,
+  "total": 23,
+  "cases": [
+    {
+      "id": "Q01",
+      "program": "revenue_total",
+      "status": "ok",
+      "error": "",
+      "passed": true
+    },
+    {
+      "id": "Q03",
+      "program": "stock_balance_scalar",
+      "status": "ok",
+      "error": "",
+      "passed": true
+    },
+    {
+      "id": "Q13",
+      "program": "largest_order_legal_contact",
+      "status": "ok",
+      "error": "",
+      "passed": true
+    },
+    {
+      "id": "Q18",
+      "program": "orders_by_person",
+      "status": "ok",
+      "error": "",
+      "passed": true
+    },
+    {
+      "id": "Q22",
+      "program": "salary_employee",
+      "status": "ok",
+      "error": "",
+      "passed": true
+    },
+    {
+      "id": "Q25",
+      "program": "complaints_list",
+      "status": "ok",
+      "error": "",
+      "passed": true
+    },
+    {
+      "id": "H_A1",
+      "program": "revenue_total",
+      "status": "ok",
+      "error": "",
+      "passed": true
+    },
+    {
+      "id": "H_A2",
+      "program": "gross_profit_total",
+      "status": "ok",
+      "error": "",
+      "passed": true
+    },
+    {
+      "id": "H_A3",
+      "program": "stock_balance_scalar",
+      "status": "ok",
+      "error": "",
+      "passed": true
+    },
+    {
+      "id": "H_B1",
+      "program": "largest_order_individual_contact",
+      "status": "ok",
+      "error": "",
+      "passed": true
+    },
+    {
+      "id": "H_B2",
+      "program": "top_debtor_phone",
+      "status": "ok",
+      "error": "",
+      "passed": true
+    },
+    {
+      "id": "H_C1",
+      "program": "orders_by_person",
+      "status": "ok",
+      "error": "",
+      "passed": true
+    },
+    {
+      "id": "H_C2",
+      "program": "party_email",
+      "status": "ok",
+      "error": "",
+      "passed": true
+    },
+    {
+      "id": "H_C3",
+      "program": "order_info",
+      "status": "ok",
+      "error": "",
+      "passed": true
+    },
+    {
+      "id": "H_D1",
+      "program": "salary_employee",
+      "status": "ok",
+      "error": "",
+      "passed": true
+    },
+    {
+      "id": "H_D2",
+      "program": "salary_total",
+      "status": "ok",
+      "error": "",
+      "passed": true
+    },
+    {
+      "id": "H_E1",
+      "program": "complaints_list",
+      "status": "ok",
+      "error": "",
+      "passed": true
+    },
+    {
+      "id": "H_E2",
+      "program": "address_requests",
+      "status": "ok",
+      "error": "",
+      "passed": true
+    },
+    {
+      "id": "H_E3",
+      "program": "unsigned_sender",
+      "status": "ok",
+      "error": "",
+      "passed": true
+    },
+    {
+      "id": "H_F1",
+      "program": "payment_reminder",
+      "status": "ok",
+      "error": "",
+      "passed": true
+    },
+    {
+      "id": "H_F2",
+      "program": "duplicates",
+      "status": "ok",
+      "error": "",
+      "passed": true
+    },
+    {
+      "id": "H_G1",
+      "program": "debt_without_payments_phone",
+      "status": "ok",
+      "error": "",
+      "passed": true
+    },
+    {
+      "id": "H_G2",
+      "program": "debt_without_payments_basic",
+      "status": "ok",
+      "error": "",
+      "passed": true
+    }
+  ]
+}

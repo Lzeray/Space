@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Data stays outside the repository
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Secrets and local environment
+.env
+.env.*
+
+# Generated logs, results and build artifacts
+logs/
+checkpoints/
+artifacts/reports/*.pdf.tmp
+benchmarks/results/*.jsonl
+.serena/
+benchmarks/holdout/
+
+*.egg-info/
+build/
+dist/

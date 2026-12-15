@@ -1,0 +1,57 @@
+{
+  "isolated": {
+    "journal_files": 1,
+    "attempts": 12,
+    "malformed_lines": 0,
+    "hash_mismatches": 0,
+    "unapproved_bodies": 0,
+    "sensitive_values_in_db": 12285,
+    "unique_leaks": 0,
+    "leak_occurrences": 0,
+    "distinct_body_hashes": 2,
+    "ok": true
+  },
+  "history": {
+    "journal_files": 51,
+    "attempts": 2889,
+    "malformed_lines": 0,
+    "hash_mismatches": 0,
+    "unapproved_bodies": 8,
+    "sensitive_values_in_db": 12285,
+    "unique_leaks": 0,
+    "leak_occurrences": 0,
+    "distinct_body_hashes": 12,
+    "ok": false
+  },
+  "dev-gpu-replay-20261215T151752Z-eb1e641c": {
+    "journal_files": 1,
+    "attempts": 600,
+    "malformed_lines": 0,
+    "hash_mismatches": 0,
+    "unapproved_bodies": 0,
+    "sensitive_values_in_db": 12285,
+    "unique_leaks": 0,
+    "leak_occurrences": 0,
+    "distinct_body_hashes": 2,
+    "ok": true
+  },
+  "final-gpu-replay-20261215T151802Z-2714b862": {
+    "journal_files": 1,
+    "attempts": 400,
+    "malformed_lines": 0,
+    "hash_mismatches": 0,
+    "unapproved_bodies": 0,
+    "sensitive_values_in_db": 12285,
+    "unique_leaks": 0,
+    "leak_occurrences": 0,
+    "distinct_body_hashes": 2,
+    "ok": true
+  },
+  "environment": {
+    "python": "3.14.6",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "gpu": "RTX 3070 Ti",
+    "base": "2e819f8",
+    "working_tree": "uncommitted"
+  }
+}

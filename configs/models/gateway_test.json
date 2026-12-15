@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "mode": "test",
+  "package_id": "opaque_v1",
+  "method": "POST",
+  "url": "http://127.0.0.1:8765/v1/chat/completions",
+  "headers": {
+    "Accept": "application/json"
+  },
+  "auth_env": null,
+  "model_slug": "opaque-test",
+  "connect_timeout_seconds": 3.0,
+  "read_timeout_seconds": 10.0,
+  "max_response_bytes": 4194304,
+  "packages_dir": "packages",
+  "logs_dir": "../../logs"
+}

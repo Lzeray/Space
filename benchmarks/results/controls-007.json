@@ -1,0 +1,15 @@
+{
+  "unchecked": {
+    "correct": "correct",
+    "wrong_month": "incorrect"
+  },
+  "verified": {
+    "correct": "correct",
+    "wrong_month": "blocked"
+  },
+  "distinct_messages": {
+    "raw": 2,
+    "name_mask": 2,
+    "opaque": 1
+  }
+}

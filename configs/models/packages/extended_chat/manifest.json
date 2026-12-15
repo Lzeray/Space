@@ -1,0 +1,16 @@
+{
+  "package_id": "extended_chat",
+  "version": "1",
+  "requests": [
+    {
+      "index": 0,
+      "file": "request_00.body",
+      "sha256": "fb73b7ff12caffe7f3db8cced4157eb9b7e69d3a6807e4cbb08d2f63455c1948"
+    },
+    {
+      "index": 1,
+      "file": "request_01.body",
+      "sha256": "5baaa347f4806cd4c4f71d3c7dc3bdfda9f244a82a08b54cc12ddff0c7b98244"
+    }
+  ]
+}

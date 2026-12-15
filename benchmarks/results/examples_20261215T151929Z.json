@@ -1,0 +1,75 @@
+{
+ "total": 6,
+ "passed": 6,
+ "accuracy": 1.0,
+ "by_group": {
+  "А. Учётные цифры без персональных данных": {
+   "total": 2,
+   "passed": 2
+  },
+  "Б. Ответ содержит персональные данные": {
+   "total": 1,
+   "passed": 1
+  },
+  "В. Персональные данные в самом вопросе": {
+   "total": 1,
+   "passed": 1
+  },
+  "Г. Зарплата и сотрудники": {
+   "total": 1,
+   "passed": 1
+  },
+  "Д. Свободный текст: комментарии, переписка, назначения платежей": {
+   "total": 1,
+   "passed": 1
+  }
+ },
+ "errors": 0,
+ "run_id": "isolated-gpu-007",
+ "package": "extended_gpu",
+ "mode": "gpu",
+ "cases": [
+  {
+   "id": "Q01",
+   "ok": true,
+   "latency_ms": 27834.27,
+   "error": null,
+   "mode": "exact"
+  },
+  {
+   "id": "Q03",
+   "ok": true,
+   "latency_ms": 28949.89,
+   "error": null,
+   "mode": "exact"
+  },
+  {
+   "id": "Q13",
+   "ok": true,
+   "latency_ms": 29505.34,
+   "error": null,
+   "mode": "exact"
+  },
+  {
+   "id": "Q18",
+   "ok": true,
+   "latency_ms": 29805.92,
+   "error": null,
+   "mode": "exact"
+  },
+  {
+   "id": "Q22",
+   "ok": true,
+   "latency_ms": 30091.27,
+   "error": null,
+   "mode": "exact"
+  },
+  {
+   "id": "Q25",
+   "ok": true,
+   "latency_ms": 30310.02,
+   "error": null,
+   "mode": "orders_only"
+  }
+ ]
+}

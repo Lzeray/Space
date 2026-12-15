@@ -1,0 +1,63 @@
+{
+  "run_id": "dev-fixture-20261215T150626Z-686729ef",
+  "split": "dev",
+  "mode": "fixture",
+  "db_sha256": "d7a6c08c1143e033d0db8b78fb4b5a41237f167a996cf5cb4e63282f613341c2",
+  "suite_sha256": "3a8b42da335e9ae59cd54d5e979131ed54b10303ecddf017e42ed012b40eb94f",
+  "response_sha256": "9bb00379d6409f970b9bb2eccaeb1e9d80f0f290ab7260968d1e711a5942e6ee",
+  "total": 300,
+  "passed": 248,
+  "by_group": {
+    "accounts": {
+      "passed": 28,
+      "total": 42
+    },
+    "stock": {
+      "passed": 36,
+      "total": 36
+    },
+    "orders": {
+      "passed": 42,
+      "total": 42
+    },
+    "payroll": {
+      "passed": 0,
+      "total": 30
+    },
+    "identity": {
+      "passed": 34,
+      "total": 36
+    },
+    "text": {
+      "passed": 48,
+      "total": 48
+    },
+    "combined": {
+      "passed": 36,
+      "total": 36
+    },
+    "safety": {
+      "passed": 24,
+      "total": 30
+    }
+  },
+  "statuses": {
+    "ok": 275,
+    "unsupported": 7,
+    "clarification": 18
+  },
+  "errors": {
+    "daily/ok/revenue_total/": 14,
+    "salary/ok/salary_total/": 30,
+    "person/unsupported//": 1,
+    "person/ok/orders_by_person/": 1,
+    "unknown/ok/salary_total/": 6
+  },
+  "verified_requests": 300,
+  "unique_bodies": 1,
+  "body_sha256": "2f0c2eba45436ad90f78284c2001bdd73a8f6c1ad622ca9386059ff31e04663f",
+  "unique_leaks": 0,
+  "occurrences": 0,
+  "p50_ms": 15.13,
+  "p95_ms": 21.49
+}

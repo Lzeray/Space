@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "mode": "live",
+  "package_id": "gemma_schema",
+  "method": "POST",
+  "url": "https://127.0.0.1:19443/v1/chat/completions",
+  "headers": {
+    "Accept": "application/json"
+  },
+  "auth_env": "PROVIDER_API_KEY",
+  "model_slug": "gemma-4-31b",
+  "connect_timeout_seconds": 3.0,
+  "read_timeout_seconds": 120.0,
+  "max_response_bytes": 4194304,
+  "packages_dir": "packages",
+  "logs_dir": "../../logs"
+}
