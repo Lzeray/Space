@@ -72,7 +72,57 @@ python -m src.benchmarks.independent final --replay benchmarks/results/full-2026
 python -m src.benchmarks.leak_audit --run-id isolated-gpu-007
 ```
 
-### Живая генерация
+## Подключение API
+
+Выберите один режим. Команды ниже предполагают активированное окружение и заданный `SPACE_DATA_DIR`. Ключи вводите в терминале. Файл `.env` автоматически не загружается.
+
+| Цель | Что понадобится |
+|---|---|
+| Проверить демо и опубликованные результаты | Только учебный набор, ключ не требуется |
+| Задать свои вопросы через облачный API в веб-интерфейсе | Ключ Agnes AI |
+| Повторить живой эксперимент Gemma 4 31B | Ключ External API и SSH-доступ к узлу с доступом к сервису |
+| Запустить Qwen через веб-интерфейс или изолированный CLI | Ollama на порту 19434 или SSH-туннель |
+
+### Облачный API в веб-интерфейсе · Agnes AI
+
+Остановите демосервер. В Bash запустите следующие команды. Ввод ключа скрыт, переменная существует только внутри подоболочки.
+
+```bash
+(
+  read -rsp 'AGNES_API_KEY: ' AGNES_API_KEY && echo
+  export AGNES_API_KEY
+  python -m src.cli.main --config configs/models/gateway_live.json serve --port 8080
+)
+```
+
+В строке запуска проверьте `"cloud_mode": "live"` и `"package": "extended_chat"`. Откройте [интерфейс](http://127.0.0.1:8080) и задайте вопрос. На один ход приходится два запроса к `agnes-2.0-flash`. Провайдер может тарифицировать их. Журнал появится в `logs/models/agnes-2.0-flash/`. Запуск сервера подтверждает загрузку конфигурации. Проверка ключа происходит при первом запросе. Живой вызов Agnes в опубликованные испытания не входил.
+
+### Gemma 4 31B · External API
+
+Для проверенного эксперимента используется отдельная команда. Она получает программы для локальной оценки. Обычный запуск веб-интерфейса не включает этот туннель. Адрес сервиса и отпечаток сертификата закреплены в [клиенте](src/benchmarks/external-api.py). Переменная `PROVIDER_BASE_URL` адрес не меняет.
+
+В первом терминале замените `user@host` на логин и адрес своего SSH-шлюза и оставьте соединение открытым.
+
+```bash
+ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:19443:127.0.0.1:19443:443 user@host
+```
+
+Во втором терминале подготовьте 17 дополнительных сценариев и запустите два обращения к модели. Клиент запросит ключ без эха, если `PROVIDER_API_KEY` ещё не задан.
+
+```bash
+python -m src.evaluation.make_holdout
+python -m src.benchmarks.external-api schema
+```
+
+После успешной генерации скопируйте напечатанный идентификатор вида `gemma-…` и подставьте его вместо `RUN_ID`.
+
+```bash
+python -m src.benchmarks.gemma_eval RUN_ID
+```
+
+Команда локально проверит 23 сценария и запишет результат в `benchmarks/results/RUN_ID-eval.json`. При ошибке `Certificate changed` сверьте новый отпечаток с администраторами сервиса. [Результаты живого эксперимента](benchmarks/reports/gemma-008.md).
+
+### Qwen3 4B · Ollama
 
 Для Qwen нужен Ollama с моделью `qwen3:4b-instruct-2507-q4_K_M`. Если Ollama работает на удалённом сервере, откройте туннель в отдельном терминале.
 
@@ -86,7 +136,7 @@ ssh -N -L 127.0.0.1:19434:127.0.0.1:11434 user@host
 SPACE_CONFIG=configs/models/gateway_full.json scripts/run_isolated_cli.sh eval-examples
 ```
 
-Для Gemma см. [настройку доступа к External API и замеры](benchmarks/reports/gemma-008.md).
+Для веб-интерфейса с тем же сервером Ollama выполните `python -m src.cli.main --config configs/models/gateway_full.json serve --port 8080`.
 
 ## Границы прототипа
 
