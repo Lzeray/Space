@@ -10,7 +10,7 @@
 |---|---:|---|
 | `opaque_v1` | 1 | Тестовый транспорт по умолчанию; 56 параметрических программ в `response_00.fixture.json` |
 | `extended_chat` | 2 | Agnes AI `agnes-2.0-flash`: основные программы и предметные операции |
-| `gemma_schema` | 2 | Gemma 4 31B (External API): схема для проверенного эксперимента |
+| `gemma_schema` | 2 | Gemma 4 31B: публичный контракт для сохранённого эксперимента и локального replay |
 | `extended_gpu` | 2 | Qwen3 4B (Ollama), расширенный режим `gateway_full.json` |
 | `compact_gpu_v2` | 1 | Qwen3 4B (Ollama), компактный режим `gateway_gpu.json` |
 | `compact_gpu` | 1 | Ранняя компактная версия (сохранена для воспроизводимости) |

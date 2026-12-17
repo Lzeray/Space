@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "mode": "live",
+  "mode": "test",
   "package_id": "gemma_schema",
   "method": "POST",
-  "url": "https://127.0.0.1:19443/v1/chat/completions",
+  "url": "http://127.0.0.1:19443/v1/chat/completions",
   "headers": {
     "Accept": "application/json"
   },
-  "auth_env": "PROVIDER_API_KEY",
+  "auth_env": null,
   "model_slug": "gemma-4-31b",
   "connect_timeout_seconds": 3.0,
   "read_timeout_seconds": 120.0,

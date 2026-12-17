@@ -5,8 +5,8 @@
 | Режим | Конфиг | Что нужно | Когда использовать |
 |---|---|---|---|
 | `test` (по умолчанию) | `configs/models/gateway_test.json` | Только учебный набор | Демо без ключей и расходов: сохранённые программы подставляются локальным тестовым приёмником |
-| `live` | `configs/models/gateway_live.json`, `configs/models/gateway_gemma_schema.json` | Ключ провайдера в переменной окружения | Обычные вопросы через облачный API (Agnes AI) или проверенный эксперимент Gemma 4 31B через External API |
-| `gpu` | `configs/models/gateway_full.json`, `configs/models/gateway_gpu.json` | Ollama с Qwen3 4B на `127.0.0.1:19434` (локально или через SSH-туннель) | Локальная/удалённая генерация Qwen3 4B без коммерческого API |
+| `live` | `configs/models/gateway_live.json` | Ключ Agnes AI в переменной окружения | Обычные вопросы через облачный API |
+| `gpu` | `configs/models/gateway_full.json`, `configs/models/gateway_gpu.json` | Ollama с Qwen3 4B на `127.0.0.1:19434` | Локальная генерация Qwen3 4B через Ollama |
 
 Перед запуском активируйте окружение и задайте каталог с `company.sqlite` и
 `examples.json`:
@@ -53,8 +53,8 @@ python -m src.cli.main serve --port 8080
 `"package": "extended_chat"`. Откройте http://127.0.0.1:8080. На один вопрос
 приходится два обращения к модели; провайдер может тарифицировать их. Журнал
 появится в `logs/models/agnes-2.0-flash/`. Ключ проверяется при первом запросе.
-Живой вызов Agnes не входил в опубликованные тесты — перед показом проверьте
-его на ограниченном числе вопросов и с учётом бюджета.
+Перед показом проверьте живой вызов на ограниченном числе вопросов и с учётом
+бюджета.
 
 Проверка из терминала:
 
@@ -66,50 +66,19 @@ python -m src.cli.main serve --port 8080
 )
 ```
 
-## 3. Gemma 4 31B через External API
+## 3. Qwen3 4B через Ollama
 
-Для проверенного эксперимента используется отдельная команда; обычный
-веб-интерфейс этот туннель не включает. Адрес сервиса и отпечаток сертификата
-закреплены в `src/benchmarks/external-api.py`; `PROVIDER_BASE_URL` адрес не меняет.
-
-В первом терминале откройте SSH-туннель (замените `user@host` на свой
-SSH-шлюз) и оставьте его открытым:
+Нужна модель `qwen3:4b-instruct-2507-q4_K_M` и Ollama, доступный на
+`http://127.0.0.1:19434/api/chat` (как указано в конфигах). Запуск локально:
 
 ```bash
-ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:19443:127.0.0.1:19443:443 user@host
+# пример: Ollama слушает нужный порт; модель предварительно загружена
+OLLAMA_HOST=127.0.0.1:19434 ollama serve
+ollama pull qwen3:4b-instruct-2507-q4_K_M
 ```
 
-Во втором терминале подготовьте 17 дополнительных сценариев и запустите два
-обращения к модели. Клиент запросит `PROVIDER_API_KEY` без эха, если переменная
-ещё не задана:
-
-```bash
-python -m src.evaluation.make_holdout
-python -m src.benchmarks.external-api schema
-```
-
-После успешной генерации скопируйте напечатанный идентификатор вида `gemma-…`
-и подставьте вместо `RUN_ID`:
-
-```bash
-python -m src.benchmarks.gemma_eval RUN_ID
-```
-
-Команда локально проверит сценарии и запишет результат в
-`benchmarks/results/RUN_ID-eval.json`. При ошибке `Certificate changed`
-сверьте новый отпечаток с администраторами сервиса. Конфиг для этой модели:
-`configs/models/gateway_gemma_schema.json` (пакет `gemma_schema`, модель
-`google/gemma-4-31B-it` в телах запросов, ключ `PROVIDER_API_KEY`).
-
-## 4. Qwen3 4B через Ollama (локально или GPU-сервер)
-
-Нужна модель `qwen3:4b-instruct-2507-q4_K_M`. Адрес по умолчанию в готовых
-конфигах — `http://127.0.0.1:19434/api/chat`. Если Ollama работает на
-удалённой машине, пробросьте порт в отдельном терминале:
-
-```bash
-ssh -N -L 127.0.0.1:19434:127.0.0.1:11434 user@host
-```
+Если Ollama работает на другом адресе или порту, измените `url` в своём
+конфиге `gateway_gpu.json` / `gateway_full.json`.
 
 Варианты конфигов:
 
@@ -132,7 +101,7 @@ libseccomp):
 SPACE_CONFIG=configs/models/gateway_full.json scripts/run_isolated_cli.sh eval-examples
 ```
 
-## 5. Как подключить своего провайдера или сменить модель
+## 4. Как подключить своего провайдера или сменить модель
 
 1. **Выберите/создайте пакет запросов.** Пакет лежит в
    `configs/models/packages/<package_id>/` и состоит из `manifest.json` и

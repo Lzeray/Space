@@ -39,7 +39,6 @@ python -m pytest -q -rs
 
 - тестовый транспорт по умолчанию — без ключа;
 - Agnes AI (`gateway_live.json`, `AGNES_API_KEY`);
-- Gemma 4 31B через External API (`gateway_gemma_schema.json`, `PROVIDER_API_KEY`);
 - Qwen3 4B через Ollama (`gateway_gpu.json` / `gateway_full.json`);
 - как подключить своего провайдера или сменить модель.
 
@@ -56,7 +55,7 @@ python -m pytest -q -rs
 |---|---:|
 | Qwen3 4B · живая генерация через шлюз (GPU/Ollama), 11 программ | 6/6 |
 | Qwen3 4B · живая генерация через шлюз (GPU/Ollama), 56 вариантов | 6/6 |
-| Gemma 4 31B · External API, живой ответ | 6/6 |
+| Gemma 4 31B · внешний API, живой ответ | 6/6 |
 
 ## Структура проекта
 

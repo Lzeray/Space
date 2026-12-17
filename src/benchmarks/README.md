@@ -14,8 +14,7 @@
 - `extended_package.py`, `gpu_package.py` — сборка фиксированных пакетов
   `extended_gpu`/`extended_chat` и `compact_gpu_v2` из публичных контрактов
   (без данных).
-- `external-api.py`, `gemma_eval.py` — клиент с закреплённым сертификатом для
-  Gemma 4 31B через External API и локальная оценка его ответов.
+- `gemma_eval.py` — локальная оценка сохранённого ответа Gemma 4 31B без сети и ключей.
 - Разбор компактных ответов моделей находится в `src/models/compact.py`,
   расширенных операций — в `src/models/extended.py`.
 

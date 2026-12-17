@@ -3,7 +3,7 @@
 - [ARCHITECTURE.md](ARCHITECTURE.md) — граница доверия, поток хода, DSL,
   проверки, журнал, изоляция и ограничения.
 - [API_SETUP.md](API_SETUP.md) — как подключить облачный API: тестовый
-  транспорт, Agnes AI, Gemma 4 31B (External API), Qwen3 4B (Ollama) и своего
+  транспорт, Agnes AI, Qwen3 4B (Ollama) и своего
   провайдера.
 - [SELF_TESTS.md](SELF_TESTS.md) — собственные расширенные тесты команды,
   holdout, повторы, живые прогоны и ссылки на отчёты (не входит в результаты
