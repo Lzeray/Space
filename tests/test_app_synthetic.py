@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from src.inference.app import SpaceApp
+from src.inference.app import PrivacyApp
 from src.inference.audit import compare_transcripts, transcript_from_journal
 from src.preprocessing.events import LocalVirtualProvider
 from tests.fixtures import create_synthetic_db, make_app_runtime
@@ -17,7 +17,7 @@ def _app(tmp_path: Path, *, data_dir: Path | None = None, responses=None, run_id
     if not (data_dir / "company.sqlite").exists():
         create_synthetic_db(data_dir / "company.sqlite")
     cfg, receiver = make_app_runtime(tmp_path, data_dir, responses=responses)
-    app = SpaceApp(data_dir=data_dir, config_path=cfg, run_id=run_id,
+    app = PrivacyApp(data_dir=data_dir, config_path=cfg, run_id=run_id,
                    start_test_receiver=False)
     return app, receiver, data_dir
 
@@ -259,7 +259,7 @@ def test_evidence_tamper_index_off_journal_fail_and_cloud_off(tmp_path):
         "logs_dir": str(tmp_path / "cloudoff_logs"),
     }
     cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
-    off_app = SpaceApp(data_dir=data_dir, config_path=cfg_path, run_id="off",
+    off_app = PrivacyApp(data_dir=data_dir, config_path=cfg_path, run_id="off",
                        start_test_receiver=False)
     try:
         ans = off_app.ask("Какая выручка у ООО Ромашка за октябрь 2026 года?")

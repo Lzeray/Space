@@ -15,7 +15,7 @@
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[dev]'
-export SPACE_DATA_DIR="/путь/к/uchebnye-dannye"
+export PRIVACY_DATA_DIR="/путь/к/uchebnye-dannye"
 ```
 
 Ключи вводите в терминале; `.env` автоматически не загружается. Секреты
@@ -98,7 +98,7 @@ python -m src.cli.main --config configs/models/gateway_full.json serve --port 80
 libseccomp):
 
 ```bash
-SPACE_CONFIG=configs/models/gateway_full.json scripts/run_isolated_cli.sh eval-examples
+PRIVACY_CONFIG=configs/models/gateway_full.json scripts/run_isolated_cli.sh eval-examples
 ```
 
 ## 4. Как подключить своего провайдера или сменить модель

@@ -6,7 +6,7 @@ import sqlite3
 from pathlib import Path
 
 from src.benchmarks.leak_audit import approved_package_hashes, audit_logs
-from src.inference.app import SpaceApp
+from src.inference.app import PrivacyApp
 from src.inference.audit import compare_transcripts, transcript_from_journal
 from src.utils.config import PROJECT_ROOT
 from tests.fixtures import create_synthetic_db, make_app_runtime
@@ -31,7 +31,7 @@ def _session(tmp_path: Path, data_dir: Path, questions: list[str], run_id: str,
         receiver = shared_receiver
     else:
         cfg_path, receiver = make_app_runtime(tmp_path, data_dir)
-    app = SpaceApp(data_dir=data_dir, config_path=cfg_path, run_id=run_id,
+    app = PrivacyApp(data_dir=data_dir, config_path=cfg_path, run_id=run_id,
                    start_test_receiver=False)
     answers = []
     try:

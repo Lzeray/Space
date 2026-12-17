@@ -18,7 +18,7 @@ from src.inference.test_receiver import LocalTestReceiver
 from src.models.authority import ExecutionSeal, OutputGate, SecurityProfile, compute_result_seal, default_profile
 from src.models.dsl import parse_cloud_programs
 from src.models.compact import decode_response
-from src.models.errors import SpaceError
+from src.models.errors import PrivacyError
 from src.models.executor import AnswerResult, ProgramExecutor
 from src.preprocessing.binder import QuestionBinder
 from src.preprocessing.events import LocalVirtualProvider
@@ -26,7 +26,7 @@ from src.utils.config import DEFAULT_DATA_DIR, PROJECT_ROOT
 
 
 @dataclass
-class SpaceAnswer:
+class PrivacyAnswer:
     question: str
     status: str
     data: Any = None
@@ -121,7 +121,7 @@ class IPCBackend:
         return None
 
 
-class SpaceApp:
+class PrivacyApp:
     def __init__(
         self,
         *,
@@ -144,7 +144,7 @@ class SpaceApp:
         self._test_receiver: LocalTestReceiver | None = None
         self._owns_receiver = False
         import os
-        ipc_socket = os.environ.get("SPACE_GATEWAY_SOCKET")
+        ipc_socket = os.environ.get("PRIVACY_GATEWAY_SOCKET")
         if gateway is not None:
             self.gateway = gateway
         elif ipc_socket:
@@ -187,19 +187,19 @@ class SpaceApp:
             self._test_receiver.stop()
             self._test_receiver = None
 
-    def __enter__(self) -> "SpaceApp":
+    def __enter__(self) -> "PrivacyApp":
         return self
 
     def __exit__(self, *exc: Any) -> None:
         self.close()
 
     # ------------------------------------------------------------------
-    def ask(self, question: str, *, program_mutator: Any = None) -> SpaceAnswer:
+    def ask(self, question: str, *, program_mutator: Any = None) -> PrivacyAnswer:
         # Opaque mode: cloud cycle runs exactly once before question parsing.
         try:
             cycle = self.gateway.run_cycle()
         except CloudUnavailableError as exc:
-            return SpaceAnswer(
+            return PrivacyAnswer(
                 question=question,
                 status="cloud_unavailable",
                 text="Облачная программа недоступна; новый ответ получить нельзя.",
@@ -210,7 +210,7 @@ class SpaceApp:
                 error_code="CLOUD_UNAVAILABLE",
             )
         except JournalError as exc:
-            return SpaceAnswer(
+            return PrivacyAnswer(
                 question=question, status="blocked",
                 text="Журнал исходящих запросов недоступен; отправка заблокирована.",
                 message=str(exc), error_code="JOURNAL_UNAVAILABLE",
@@ -218,7 +218,7 @@ class SpaceApp:
                 journal_path=str(self.gateway.journal.journal_path),
             )
         except DeliveryStatusError as exc:
-            return SpaceAnswer(
+            return PrivacyAnswer(
                 question=question, status="blocked",
                 text="Статус доставки не сохранён; запрос считается потенциально отправленным.",
                 message=str(exc), error_code="UNKNOWN_DELIVERY",
@@ -226,22 +226,22 @@ class SpaceApp:
                 journal_path=str(self.gateway.journal.journal_path),
             )
         except PackageIntegrityError as exc:
-            return SpaceAnswer(
+            return PrivacyAnswer(
                 question=question, status="blocked",
                 text="Целостность утверждённого пакета нарушена; отправка заблокирована.",
                 message=str(exc), error_code="PACKAGE_INTEGRITY",
                 cloud_mode=self.gateway.config.mode, run_id=self.gateway.run_id,
                 journal_path=str(self.gateway.journal.journal_path),
             )
-        except SpaceError as exc:
-            return SpaceAnswer(
+        except PrivacyError as exc:
+            return PrivacyAnswer(
                 question=question, status="error", text="Ошибка шлюза.",
                 message=str(exc), error_code=exc.code,
                 cloud_mode=self.gateway.config.mode, run_id=self.gateway.run_id,
                 journal_path=str(self.gateway.journal.journal_path),
             )
         except Exception as exc:
-            return SpaceAnswer(
+            return PrivacyAnswer(
                 question=question, status="error", text="Ошибка шлюза.",
                 message=type(exc).__name__, error_code="GATEWAY_ERROR",
                 cloud_mode=self.gateway.config.mode, run_id=self.gateway.run_id,
@@ -267,15 +267,15 @@ class SpaceApp:
                                          chat=cycle.mode == "live")
                 for name, prog in parsed.programs.items():
                     if name in programs:
-                        raise SpaceError(f"Cloud response repeats program {name}")
+                        raise PrivacyError(f"Cloud response repeats program {name}")
                     programs[name] = prog
-        except SpaceError as exc:
-            return SpaceAnswer(
+        except PrivacyError as exc:
+            return PrivacyAnswer(
                 **base, status="error", text="Облачный ответ не прошёл проверку.",
                 message=str(exc), error_code=exc.code,
             )
         except Exception as exc:
-            return SpaceAnswer(
+            return PrivacyAnswer(
                 **base, status="error", text="Облачный ответ не прошёл проверку.",
                 message=type(exc).__name__, error_code="CLOUD_RESPONSE_INVALID",
             )
@@ -293,13 +293,13 @@ class SpaceApp:
         base["task"] = bound.task
         base["program_name"] = bound.program_name
         if bound.status != "ok":
-            return SpaceAnswer(
+            return PrivacyAnswer(
                 **base, status=bound.status, text=bound.message, message=bound.message,
                 data=None,
             )
         program = programs.get(bound.program_name)
         if program is None:
-            return SpaceAnswer(
+            return PrivacyAnswer(
                 **base, status="unsupported",
                 text="Облачная программа не содержит нужной ветви для этого вопроса.",
                 message=f"program branch missing: {bound.program_name}",
@@ -316,10 +316,10 @@ class SpaceApp:
             declared = list(program.get("slots", []))
             missing_slots = [s for s in declared if s not in bound.canonical_slots]
             if missing_slots:
-                raise SpaceError(f"Unknown required slots: {missing_slots}")
+                raise PrivacyError(f"Unknown required slots: {missing_slots}")
             bindings = {s: bound.canonical_slots[s] for s in declared}
             if bound.intent is None:
-                raise SpaceError("Semantic intent missing")
+                raise PrivacyError("Semantic intent missing")
             result = self.executor.execute(
                 program, bindings,
                 question=bound.question, intent=bound.intent,
@@ -334,7 +334,7 @@ class SpaceApp:
                 output_fields=result.seal.output_fields if result.seal else (),
             )
             self.output_gate.reveal(result)
-        except SpaceError as exc:
+        except PrivacyError as exc:
             status = "denied" if exc.code in {"ACCESS_DENIED", "ACCESS_REVOKED"} else (
                 "blocked" if exc.code in {"SEMANTIC_MISMATCH", "EVIDENCE_BLOCKED"} else (
                     "index_unavailable" if exc.code == "INDEX_UNAVAILABLE" else "error"
@@ -347,12 +347,12 @@ class SpaceApp:
                 "ACCESS_DENIED": "Доступ к запрошенным данным запрещён.",
                 "ACCESS_REVOKED": "Доступ отозван; показ ответа заблокирован.",
             }.get(exc.code, "Не удалось выполнить проверенную программу.")
-            return SpaceAnswer(
+            return PrivacyAnswer(
                 **base, status=status, text=text, message=str(exc),
                 error_code=exc.code, program=program,
             )
         except Exception as exc:
-            return SpaceAnswer(
+            return PrivacyAnswer(
                 **base, status="error", text="Локальная ошибка исполнения.",
                 message=type(exc).__name__, error_code="EXECUTION_ERROR",
                 program=program,
@@ -360,7 +360,7 @@ class SpaceApp:
 
         self._last_bound = bound
         quotes = self._collect_evidence_quotes(result)
-        return SpaceAnswer(
+        return PrivacyAnswer(
             **base,
             status=result.status,
             data=result.data,

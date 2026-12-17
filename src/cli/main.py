@@ -10,14 +10,14 @@ from pathlib import Path
 from typing import Any
 
 from src.evaluation.result import compare_answer, compare_exact, text_contains_facts
-from src.inference.app import SpaceApp
+from src.inference.app import PrivacyApp
 from src.inference.journal import new_run_id
 from src.utils.config import DEFAULT_DATA_DIR, PROJECT_ROOT
 
 
-def _build_app(args: argparse.Namespace) -> SpaceApp:
+def _build_app(args: argparse.Namespace) -> PrivacyApp:
     config = Path(args.config) if args.config else None
-    return SpaceApp(
+    return PrivacyApp(
         data_dir=args.data_dir,
         config_path=config,
         run_id=args.run_id or new_run_id("cli"),
@@ -171,7 +171,7 @@ def cmd_serve(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="space", description="Privacy-preserving cloud answer gateway")
+    parser = argparse.ArgumentParser(prog="privacy-gate", description="Privacy-preserving cloud answer gateway")
     parser.add_argument("--data-dir", default=None, help="learning dataset directory")
     parser.add_argument("--config", default=None, help="gateway config (test, gpu or live)")
     parser.add_argument("--run-id", default=None)

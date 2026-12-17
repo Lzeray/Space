@@ -13,4 +13,4 @@
 | [utils/](utils/README.md) | Общие пути и константы конфигурации |
 
 Точка входа: `python -m src.cli.main`. Данные в репозиторий не входят и
-читаются из `SPACE_DATA_DIR` / `--data-dir`.
+читаются из `PRIVACY_DATA_DIR` / `--data-dir`.

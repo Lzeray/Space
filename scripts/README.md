@@ -6,7 +6,7 @@
 - `run_isolated_cli.sh` — запускает CLI в отдельном network namespace
   (`unshare -Urn`) с loopback, связь со шлюзом только через Unix-socket.
   Пример: `scripts/run_isolated_cli.sh ask "..."`; конфиг задаётся
-  `SPACE_CONFIG` (по умолчанию `gateway_test.json`).
+  `PRIVACY_CONFIG` (по умолчанию `gateway_test.json`).
 - `build_opaque_package.py` — пересобирает тестовый пакет `opaque_v1`
   (фиксированное тело, SHA-256 в манифесте, тестовый фикстур ответа). Меняет
   утверждённые байты — после пересборки проверьте журналы/аудит.

@@ -1,5 +1,5 @@
 # utils · общие настройки
 
 - `config.py` — определяет корень проекта, путь к учебному набору по
-  умолчанию (`SPACE_DATA_DIR` или `~/Загрузки/uchebnye-dannye-v2/uchebnye-dannye`),
+  умолчанию (`PRIVACY_DATA_DIR` или `~/Загрузки/uchebnye-dannye-v2/uchebnye-dannye`),
   константы «сегодня» (2026-12-01) и каталоги логов/артефактов.

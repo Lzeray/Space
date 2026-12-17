@@ -8,7 +8,7 @@ import sys
 import pytest
 from fastapi.testclient import TestClient
 from src.benchmarks.leak_audit import scan_text
-from src.inference.app import SpaceApp
+from src.inference.app import PrivacyApp
 from src.inference.catalog import GatewayConfig, CatalogError
 from src.inference.web import create_web_app
 from src.models.compact import decode_response
@@ -51,7 +51,7 @@ def test_independent_web_sessions_and_unknown_salary(tmp_path):
     create_synthetic_db(data / "company.sqlite")
     cfg, receiver = make_app_runtime(tmp_path, data)
     try:
-        with SpaceApp(data_dir=data, config_path=cfg, start_test_receiver=False) as app:
+        with PrivacyApp(data_dir=data, config_path=cfg, start_test_receiver=False) as app:
             web = create_web_app(app)
             a, b = TestClient(web), TestClient(web)
 

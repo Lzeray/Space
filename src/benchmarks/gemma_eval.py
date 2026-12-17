@@ -8,7 +8,7 @@ from types import SimpleNamespace
 from src.benchmarks.leak_audit import audit_logs
 from src.evaluation.evaluator import load_examples
 from src.evaluation.result import compare_answer, text_contains_facts
-from src.inference.app import SpaceApp
+from src.inference.app import PrivacyApp
 from src.inference.catalog import GatewayConfig, PackageCatalog
 from src.inference.gateway import CloudResponse, CycleResult
 from src.inference.journal import Journal, sha256_bytes
@@ -76,7 +76,7 @@ def evaluate(run):
         for x in json.loads(Path("benchmarks/holdout/v1.json").read_text())["items"]
     )
     results = []
-    with SpaceApp(gateway=replay) as app:
+    with PrivacyApp(gateway=replay) as app:
         for ident, question, expected, mode in cases:
             app._last_bound = None
             a = app.ask(question)

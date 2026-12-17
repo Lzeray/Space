@@ -5,7 +5,7 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
-from src.inference.app import SpaceApp
+from src.inference.app import PrivacyApp
 from src.inference.web import create_web_app
 from tests.fixtures import create_synthetic_db, make_app_runtime
 
@@ -14,7 +14,7 @@ def test_web_screen_csp_presets_history_and_program_swap(tmp_path):
     data_dir = tmp_path / "data"
     create_synthetic_db(data_dir / "company.sqlite")
     cfg, receiver = make_app_runtime(tmp_path, data_dir)
-    app = SpaceApp(data_dir=data_dir, config_path=cfg, run_id="web-run",
+    app = PrivacyApp(data_dir=data_dir, config_path=cfg, run_id="web-run",
                    start_test_receiver=False)
     try:
         client = TestClient(create_web_app(app))
@@ -63,7 +63,7 @@ def test_web_health_and_cloud_off_banner(tmp_path):
     data_dir = tmp_path / "data"
     create_synthetic_db(data_dir / "company.sqlite")
     cfg, receiver = make_app_runtime(tmp_path, data_dir)
-    app = SpaceApp(data_dir=data_dir, config_path=cfg, run_id="web-off",
+    app = PrivacyApp(data_dir=data_dir, config_path=cfg, run_id="web-off",
                    start_test_receiver=False)
     try:
         client = TestClient(create_web_app(app))

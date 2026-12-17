@@ -2,15 +2,15 @@
 from __future__ import annotations
 
 
-class SpaceError(RuntimeError):
-    code = "SPACE_ERROR"
+class PrivacyError(RuntimeError):
+    code = "PRIVACY_ERROR"
 
 
-class UnknownOperatorError(SpaceError):
+class UnknownOperatorError(PrivacyError):
     code = "UNKNOWN_OPERATOR"
 
 
-class ProgramValidationError(SpaceError):
+class ProgramValidationError(PrivacyError):
     code = "INVALID_PROGRAM"
 
 
@@ -18,7 +18,7 @@ class DuplicateKeyError(ProgramValidationError):
     code = "DUPLICATE_KEY"
 
 
-class SlotBindingError(SpaceError):
+class SlotBindingError(PrivacyError):
     code = "SLOT_BINDING"
 
 
@@ -26,29 +26,29 @@ class SlotValidationError(SlotBindingError):
     code = "INVALID_SLOT_VALUE"
 
 
-class AccessDeniedError(SpaceError):
+class AccessDeniedError(PrivacyError):
     code = "ACCESS_DENIED"
 
 
-class AccessRevokedError(SpaceError):
+class AccessRevokedError(PrivacyError):
     code = "ACCESS_REVOKED"
 
 
-class SemanticVerificationError(SpaceError):
+class SemanticVerificationError(PrivacyError):
     code = "SEMANTIC_MISMATCH"
 
 
-class EvidenceBlockedError(SpaceError):
+class EvidenceBlockedError(PrivacyError):
     code = "EVIDENCE_BLOCKED"
 
 
-class IndexUnavailableError(SpaceError):
+class IndexUnavailableError(PrivacyError):
     code = "INDEX_UNAVAILABLE"
 
 
-class ProgramExecutionError(SpaceError):
+class ProgramExecutionError(PrivacyError):
     code = "EXECUTION_ERROR"
 
 
-class CloudResponseError(SpaceError):
+class CloudResponseError(PrivacyError):
     code = "CLOUD_RESPONSE_INVALID"

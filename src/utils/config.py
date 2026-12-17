@@ -13,7 +13,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DATA_DIR = Path(
     os.environ.get(
-        "SPACE_DATA_DIR",
+        "PRIVACY_DATA_DIR",
         str(Path.home() / "Загрузки" / "uchebnye-dannye-v2" / "uchebnye-dannye"),
     )
 )
@@ -33,7 +33,7 @@ class Paths:
         root = PROJECT_ROOT
         return cls(
             data_dir=Path(data_dir) if data_dir else DEFAULT_DATA_DIR,
-            logs_dir=Path(os.environ.get("SPACE_LOGS_DIR", root / "logs")),
-            benchmarks_dir=Path(os.environ.get("SPACE_BENCHMARKS_DIR", root / "benchmarks")),
-            artifacts_dir=Path(os.environ.get("SPACE_ARTIFACTS_DIR", root / "artifacts")),
+            logs_dir=Path(os.environ.get("PRIVACY_LOGS_DIR", root / "logs")),
+            benchmarks_dir=Path(os.environ.get("PRIVACY_BENCHMARKS_DIR", root / "benchmarks")),
+            artifacts_dir=Path(os.environ.get("PRIVACY_ARTIFACTS_DIR", root / "artifacts")),
         )

@@ -3,7 +3,7 @@
 # daemon runs outside it and communicates only through a Unix socket.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-CONFIG="${SPACE_CONFIG:-$ROOT/configs/models/gateway_test.json}"
+CONFIG="${PRIVACY_CONFIG:-$ROOT/configs/models/gateway_test.json}"
 RUN_ID="${RUN_ID:-isolated-$(date +%s)}"
 TMPDIR_RUN="$(mktemp -d)"
 SOCK="$TMPDIR_RUN/gateway.sock"
@@ -30,7 +30,7 @@ fi
 # cannot reach any external address even if compromised.  AF_UNIX sockets on
 # the shared filesystem remain available.
 cd "$ROOT"
-export SPACE_GATEWAY_SOCKET="$SOCK"
+export PRIVACY_GATEWAY_SOCKET="$SOCK"
 unset AGNES_API_KEY
 if unshare -Urn true 2>/dev/null; then
   unshare -Urn python3 -m src.cli.main --config "$CONFIG" --run-id "$RUN_ID" "$@"

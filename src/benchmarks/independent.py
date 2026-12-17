@@ -290,7 +290,7 @@ def digest(data):
 
 def run(split, replay=None):
     from src.benchmarks.leak_audit import collect_sensitive_values, scan_text
-    from src.inference.app import SpaceApp
+    from src.inference.app import PrivacyApp
     from src.inference.catalog import GatewayConfig, PackageCatalog
     from src.inference.journal import new_run_id
     from src.inference.test_receiver import LocalTestReceiver
@@ -365,7 +365,7 @@ def run(split, replay=None):
         )
         path = Path(tmp) / "gateway.json"
         path.write_text(json.dumps(settings))
-        with SpaceApp(
+        with PrivacyApp(
             config_path=path, run_id=run_id, start_test_receiver=False
         ) as app:
             for group, q, expected, task in cases:

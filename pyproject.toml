@@ -1,5 +1,5 @@
 [project]
-name = "space-privacy-gate"
+name = "privacy-gate"
 version = "0.1.0"
 description = "Privacy gateway between company data and a cloud LLM"
 requires-python = ">=3.11"
@@ -14,7 +14,7 @@ dependencies = [
 dev = ["pytest>=8"]
 
 [project.scripts]
-space = "src.cli.main:main"
+privacy-gate = "src.cli.main:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
