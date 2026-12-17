@@ -27,3 +27,20 @@ benchmarks/holdout/
 *.egg-info/
 build/
 dist/
+
+# Local hackathon inputs and private working notes
+/uchebnye-dannye*/
+/uchebnye-dannye*.zip
+/ideas/
+/plans/
+/docs/EXPERIMENTS.md
+/docs/IMPLEMENTATION_PLAN.md
+/docs/PROGRESS.md
+/docs/REQUIREMENTS.md
+/docs/RESEARCH.md
+/scripts/model_probe_gpu.py
+
+# Historical draft and new runs. Published fixtures remain tracked.
+/benchmarks/reports/final_report.md
+/benchmarks/results/*.json
+/artifacts/reports/**/*.jsonl
